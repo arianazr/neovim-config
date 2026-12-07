@@ -48,6 +48,18 @@ vim.o.foldlevel = 99
 vim.o.foldlevelstart = 99
 vim.o.foldenable = true
 
+vim.g.netrw_banner = 0
+
+-- show the current directory in the statusline, only for netrw buffers
+vim.api.nvim_create_autocmd("FileType", {
+    pattern = "netrw",
+    callback = function()
+        vim.opt_local.winbar = "%{b:netrw_curdir}"
+    end,
+})
+
+vim.g.netrw_list_hide = [[^\.\.\=/\=$]]
+vim.g.netrw_hide = 1 -- actually apply the hide liststatusline
 
 vim.api.nvim_create_autocmd("FileType", {
     pattern = "*",
